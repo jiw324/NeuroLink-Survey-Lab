@@ -1,0 +1,91 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% If you want ICML style, uncomment the following:
+% \usepackage{icml2026}
+
+\title{Security Risks and Emerging Threats in Neuralink-Style Brain–Computer Interfaces: A Survey}
+\author{Your Name \\
+Department of Computer Science \\
+Your Institution \\
+\texttt{your.email@domain.com}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Implantable brain--computer interfaces (BCIs) such as those developed by Neuralink represent a major technological shift in the design of neural prosthetics, human--computer interaction, and medical assistance systems for individuals with paralysis or sensory impairment. 
+While recent clinical demonstrations have shown the feasibility of wireless invasive BCIs for real-world use, the rapid progress toward high-bandwidth neural data acquisition raises new security, privacy, and safety concerns that remain insufficiently studied. 
+This survey provides an overview of existing Neuralink-style BCI architectures, summarizes the current scientific and engineering milestones, and identifies key security threats that arise from invasive neural implants, wireless neural data transmission, machine learning–based decoding pipelines, and their integration with external computational systems. 
+We highlight attack vectors unique to the neurotechnological domain, discuss potential adversarial models, and present open research challenges at the intersection of neuroscience, cybersecurity, and human augmentation technology.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+Implantable brain--computer interfaces (BCIs) have progressed from conceptual neuroscience tools to early-stage clinical systems capable of restoring communication and motor control for individuals with severe paralysis. 
+Among the most publicized efforts, Neuralink's N1 implant and similar high-channel-count devices represent a paradigm shift in neural interfacing: they combine thousands of micro-scale electrodes, a fully implantable wireless chip, onboard signal processing, and machine learning--based neural decoding. 
+As of 2025, these systems have demonstrated impressive functional capabilities in human clinical trials, enabling thought-driven cursor control, text input, limited gameplay, and basic digital communication.
+
+While the biomedical promise is significant, the introduction of permanently implanted, wireless, computationally active devices inside the human brain poses unprecedented security and privacy challenges. 
+Traditional cybersecurity frameworks have not been designed for adversaries capable of targeting neural signals, modifying decoding models, or interfering with implant firmware. 
+BCIs expand the attack surface from digital hardware to biological tissue, creating pathways for both direct and indirect manipulation of user intent, device behavior, and neural data integrity. 
+The stakes are high: unlike compromised external devices, a compromised neural implant may threaten patient safety, psychological autonomy, or long-term brain health.
+
+Furthermore, Neuralink-style systems rely on complex end-to-end architectures---including surgical robotics, wireless charging modules, radio-frequency communication channels, firmware, real-time decoders, cloud-connected software, and AI-driven calibration algorithms. 
+Each subsystem introduces new vulnerabilities that may be exploited by malicious actors ranging from remote adversaries to insider threats. 
+Yet, despite rapid commercialization and regulatory acceleration, systematic analysis of BCI cybersecurity risks remains limited. 
+Current studies predominantly focus on medical safety, ethical implications, or neural signal fidelity, leaving a gap in formal security modeling.
+
+This survey aims to fill that gap by synthesizing existing knowledge on invasive BCI systems and identifying open challenges in securing future neural interfaces. 
+We examine the architecture of Neuralink’s N1 system as a representative case study, map potential adversarial capabilities, and analyze vulnerabilities across hardware, software, wireless, and human-neural integration layers. 
+Our goal is to provide a foundational framework for BCI security research and help guide the development of safer next-generation neurotechnologies.
+
+% ============================================================
+\section{Background}
+% ============================================================
+
+\subsection{Invasive Brain--Computer Interfaces}
+Brain--computer interfaces provide a direct communication channel between neural tissue and external computational systems. 
+Invasive BCIs rely on electrode arrays implanted within or on the cortical surface, enabling high-spatial-resolution recording and stimulation of neural populations. 
+Compared to non-invasive methods such as EEG or MEG, invasive implants offer higher signal fidelity and throughput, enabling more precise decoding of motor intention, sensory perception, and imagined speech. 
+However, the use of implanted electrodes introduces medical risks, long-term biocompatibility challenges, and new engineering constraints that strongly influence security design.
+
+Historically, invasive BCIs have been limited to research environments due to surgical risks and device fragility. 
+Neuralink and other modern neurotechnology companies seek to overcome these limitations through automated surgical robotics, flexible electrode threads designed to minimize tissue damage, and fully wireless implantable systems intended for long-term daily use. 
+These advancements significantly expand the potential user population but simultaneously enlarge the attack surface for adversaries.
+
+\subsection{Neuralink’s System Architecture}
+Neuralink’s platform consists of four major components:  
+\textbf{(1) the N1 implant}, a hermetically sealed device containing electrode threads, amplifiers, analog-to-digital converters, and a wireless radio;  
+\textbf{(2) a surgical robot}, capable of inserting electrodes with micron-scale accuracy;  
+\textbf{(3) external software}, including mobile or desktop applications that process and decode neural signals; and  
+\textbf{(4) cloud or AI-based calibration systems}, used to train and personalize decoders over time.
+
+The implant records neural activity through thousands of electrode contacts, performs initial preprocessing, and transmits compressed data wirelessly to an external device. 
+Machine learning models then translate these signals into continuous control commands. 
+In clinical demonstrations, this architecture has enabled users with paralysis to control a computer cursor, type at competitive speeds, and perform tasks such as playing video games or manipulating design software.
+
+This distributed architecture---combining implant hardware, wireless communication, real-time decoding pipelines, and cloud-connected software---introduces vulnerability points across multiple layers. 
+Possible attack surfaces include the implant's firmware, RF communication protocols, the neural decoding models, external devices receiving neural signals, and cloud-based components involved in data storage or calibration. 
+Such a layered system requires a holistic, principled approach to security.
+
+\subsection{Motivation for a Security Survey}
+Unlike conventional medical devices, BCIs interact not only with physiological signals but with neural information that directly encodes intention, cognition, and sensory experience. 
+A compromise of such systems poses risks beyond loss of functionality: adversaries may influence user behavior, extract sensitive mental-state information, disrupt neural activity, or manipulate stimulation patterns. 
+Furthermore, as BCI technologies expand beyond clinical settings into consumer applications, security threats are expected to scale dramatically.
+
+Despite these risks, current regulatory frameworks primarily address medical safety rather than adversarial robustness. 
+Therefore, a systematic survey of Neuralink-style BCI security threats is essential for guiding future legislation, technical standards, and research directions. 
+The remainder of this paper examines known and emerging attack vectors, adversarial models, and defense strategies for securing implantable BCIs.
+
+\end{document}
